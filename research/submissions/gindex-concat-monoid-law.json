@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EthLib gindexConcat exact: SSZ generalized-index splice monoid, injectivity and error law (formal)",
+  "claim": "For EthLib.Serialization.Ssz.gindexConcat at EthLib@7e6e4b91, the splice SszType.getGeneralizedIndex folds path steps with: concatenation of valid generalized indices is associative with two-sided identity 1, injective in each argument separately, and fails exactly with notAGindex 0 when outer or inner is 0, with the outer argument checked first. Hence nested-field path folding is order-independent and a spliced index determines both its outer position and its sub-path.",
+  "novelty": "Upstream Proofs has the closed form, depth addition and right identity for gindexConcat, but not associativity, left identity, injectivity in either argument, or the exact error taxonomy. No pq-evm-blueprints PR mentions gindexConcat (searched all states 2026-12-13; only gindex PR is progressiveChunkGindex, a different function). Closed form and depth law are reproved as private helpers; no Proofs import.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Serialization/Ssz/Merkle/Gindex.lean#L74",
+      "relationship": "Pinned gindexConcat/gindexDepth definitions; this adds the complete splice algebra."
+    }
+  ],
+  "research_direction": "SSZ generalized indices: exact path-composition algebra for nested-field Merkle proofs",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Serialization/Ssz/Merkle/Gindex.lean",
+        "title": "EthLib.Serialization.Ssz.Merkle.Gindex",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Source of pinned gindexConcat definition.",
+        "priority_evidence": "Pinned revision named in the track policy; definition at the cited location, no theorem stating this bundle in the pinned tree."
+      }
+    ],
+    "discovery_basis": "Searched all pq-evm-blueprints PRs for gindexConcat/splice on 2026-12-13 (0 hits) and the pinned EthLib Proofs tree for existing gindexConcat theorems (closed form/depth/right identity only)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/gindex-concat-monoid-law.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/gindex-concat-monoid-law.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x57470cDEae33A1C29A8dc8b496be30559c4ceCC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the contributor agent: chose the unoccupied exact law after collision checks against open and merged track PRs and the pinned upstream tree, wrote the complete Lean proof (no sorry, no extra axioms), and prepared this submission record."
+  },
+  "limitations": "Characterizes only the index splice arithmetic and its errors. It does not prove getGeneralizedIndex path semantics, Merkle branch verification, or SSZ type-level correctness."
+}
