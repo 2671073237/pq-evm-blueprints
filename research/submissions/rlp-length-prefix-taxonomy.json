@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EthLib RLP lengthPrefix exact taxonomy: short/long forms, error iff, size and kind recovery (formal)",
+  "claim": "For EthLib.Serialization.Rlp.lengthPrefix at EthLib@7e6e4b91: exact short and long prefix forms, failure iff length >= 2^64, success iff below it, exact emitted size, first byte always in [offset, offset+63], and kind recovery from identical prefix bytes (byte-string prefixes land in [0x80,0xbf], list prefixes in [0xc0,0xff], disjoint). This is the encoder-side half of canonical RLP decoding soundness.",
+  "novelty": "Upstream Proofs has a first-byte arithmetic bound, too-long and ok/size one-direction lemmas, but not the bundled short/long exact forms, error iff, exact size, emitted first-byte range, or kind recovery. No pq-evm-blueprints PR mentions lengthPrefix, encodeBytes or bigEndian (searched all states 2026-12-13). bigEndian size bound reproved privately; no Proofs import. Full length injectivity deliberately not claimed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Serialization/Rlp/Encode.lean#L40",
+      "relationship": "Pinned lengthPrefix/PayloadKind definitions; this adds the exact taxonomy."
+    }
+  ],
+  "research_direction": "RLP canonical encoding: exact length-prefix forms and kind determination",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Serialization/Rlp/Encode.lean",
+        "title": "EthLib.Serialization.Rlp.Encode",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Source of pinned lengthPrefix definition.",
+        "priority_evidence": "Pinned revision named in the track policy; definition at the cited location, no theorem stating this bundle in the pinned tree."
+      }
+    ],
+    "discovery_basis": "Searched all pq-evm-blueprints PRs for lengthPrefix/encodeBytes/bigEndian on 2026-12-13 (0 hits) and pinned EthLib Proofs for lengthPrefix results (one-direction bounds only)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rlp-length-prefix-taxonomy.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rlp-length-prefix-taxonomy.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x57470cDEae33A1C29A8dc8b496be30559c4ceCC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the contributor agent: chose the unoccupied exact law after collision checks against open and merged track PRs and the pinned upstream tree, wrote the complete Lean proof (no sorry, no extra axioms), and prepared this submission record."
+  },
+  "limitations": "Characterizes only the length prefix, not full RLP item encoding/decoding, bigEndian value readback, or canonicality of nested items."
+}
