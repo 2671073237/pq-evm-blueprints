@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EthLib packBits exact fiber: SSZ bit packing truncation and zero-padding law (formal)",
+  "claim": "For EthLib.Serialization.Ssz.packBits at EthLib@7e6e4b91, used by SSZ bitvector/bitlist serialization and active-fields merkleization: packBits bits n = packBits bits' n iff bits and bits' agree at every position i<8*n (absent bits read as false), with exact size n, truncation invisibility past 8*n, and the empty array packing to n zero bytes. Truncation and zero-padding are exactly the information packing forgets.",
+  "novelty": "Upstream has packByte_bit, the unpack round trip, and packBits injectivity for equal-size arrays only; the exact fiber iff for arbitrary arrays is not upstream. No pq-evm-blueprints PR mentions packBits or packByte (searched all states 2026-12-13). packByte_bit is reproved as a private helper; no Proofs import.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Serialization/Ssz/Packing.lean#L41",
+      "relationship": "Pinned packBits/packByte definitions; this adds the exact fiber characterization."
+    }
+  ],
+  "research_direction": "SSZ bitvector/bitlist serialization: exact packing fiber and padding law",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Serialization/Ssz/Packing.lean",
+        "title": "EthLib.Serialization.Ssz.Packing",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Source of pinned packBits definition.",
+        "priority_evidence": "Pinned revision named in the track policy; definition at the cited location, no theorem stating this bundle in the pinned tree."
+      }
+    ],
+    "discovery_basis": "Searched all pq-evm-blueprints PRs for packBits/packByte on 2026-12-13 (0 hits) and pinned EthLib Proofs for existing packBits results (round trip and equal-size injectivity only)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/packbits-exact-fiber.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/packbits-exact-fiber.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x57470cDEae33A1C29A8dc8b496be30559c4ceCC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the contributor agent: chose the unoccupied exact law after collision checks against open and merged track PRs and the pinned upstream tree, wrote the complete Lean proof (no sorry, no extra axioms), and prepared this submission record."
+  },
+  "limitations": "Characterizes only bit packing at a fixed byte count. It does not prove bitlist length encoding, merkleization of packed chunks, or codec round trips."
+}
