@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EthLib offsetSpans exact: SSZ offset-table success iff, closed-form spans and error taxonomy (formal)",
+  "claim": "For EthLib.Serialization.Ssz.offsetSpans at EthLib@7e6e4b91, the offset-table validator every variable-size SSZ struct/list decode passes through: success iff offsets are pairwise nondecreasing and all within scope, with spans exactly the zipWith of successive differences closed by the scope; every failure is exactly a named inversion or a last offset past scope, with the head inversion reported first, and spans length is exact.",
+  "novelty": "Upstream Proofs has loop/cons equations, a length lemma and a success-case partition lemma, but not the exact ok-iff, closed-form spans, error-shape taxonomy or head-inversion precedence. No pq-evm-blueprints PR mentions offsetSpans (searched all states 2026-12-13). Loop equations reproved as private helpers; no Proofs import.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Serialization/Ssz/Codec/Deserialize.lean#L102",
+      "relationship": "Pinned offsetSpans/offsetSpansFrom definitions; this adds the complete success/failure characterization."
+    }
+  ],
+  "research_direction": "SSZ variable-size decoding: exact offset-table partition validation law",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Serialization/Ssz/Codec/Deserialize.lean",
+        "title": "EthLib.Serialization.Ssz.Codec.Deserialize",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Source of pinned offsetSpans definition.",
+        "priority_evidence": "Pinned revision named in the track policy; definition at the cited location, no theorem stating this bundle in the pinned tree."
+      }
+    ],
+    "discovery_basis": "Searched all pq-evm-blueprints PRs for offsetSpans on 2026-12-13 (0 hits) and pinned EthLib Proofs for offsetSpans results (equations/length/partition only)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/offset-spans-exact-law.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/offset-spans-exact-law.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x57470cDEae33A1C29A8dc8b496be30559c4ceCC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the contributor agent: chose the unoccupied exact law after collision checks against open and merged track PRs and the pinned upstream tree, wrote the complete Lean proof (no sorry, no extra axioms), and prepared this submission record."
+  },
+  "limitations": "Characterizes only offset-table validation and span computation. It does not prove struct/list body decoding, canonicality of full SSZ values, or error precedence across nested decodes."
+}
