@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EthLib light-client bootstrap gate exact: createLightClientBootstrap acceptance, first-error and masking law (formal) v2",
+  "claim": "For EthLib.Consensus.createLightClientBootstrap at EthLib@7e6e4b91, the full-node entry gate BeaconApi.bootstrapFor and Exports.createLightClientBootstrapOf run to serve a light-client bootstrap from a block and its post state, ONE committed theorem Contribution.createLightClientBootstrap_exact proves the full bundle: (1) exact acceptance iff (altair <= fork < pq; state epoch at least ALTAIR_FORK_EPOCH; state at its latest block slot; state-block root equals block root via state.blockHeader and both liftRoot hashTreeRoot computations; current-sync-committee gindex computes; header derives via blockToLightClientHeader; committee branch computes via liftRoot computeMerkleProof then branchVector; and the returned bootstrap is exactly header, current sync committee value, branch); (2) exact twelve-case first-error taxonomy in firing order (pre-Altair forkNotSpecified; PQ forkNotSpecified; beforeAltair; stateNotAtBlock; blockHeader fault; state-root fault; block-root fault; stateNotOfBlock; gindex fault; header fault; proof fault; branchVector fault), each with all earlier stages passing; (3) masking: beforeAltair, stateNotAtBlock and stateNotOfBlock each fire regardless of all later stages; (4) error shape: every error is forkNotSpecified fork, a named beforeAltair/stateNotAtBlock/stateNotOfBlock, or a named subcall fault passthrough; (5) downstream tie: for a held block/state at the store fork, bootstrapFor returns exactly the gate bootstrap on success and error noBootstrap root on any gate error. Fixed resubmission of #1945 (same contributor): original omitted open EthLib.Base so unqualified Fork autoImplicit-ed to an unknown type mismatching EthLib.Base.Fork (compile/export invalid, no merit review); this version adds open EthLib.Base, fixes stub-leak proof shapes, and was real-compiled against pinned EthLib (lake env lean, rc=0) before submit. Committed theorem Contribution.createLightClientBootstrap_exact bundles acceptance iff + first-error taxonomy + masking.",
+  "novelty": "Upstream pinned proofs are one-direction only (createLightClientBootstrap_stateAtBlock in Proofs/LightClient/FullNode.lean and createLightClientBootstrap_exists under assumptions in Proofs/BeaconApi/LightClientBootstrap.lean); no acceptance iff, first-error taxonomy, masking, or error shape for this gate. Collision rechecked 2026-12-14 same-hour: gh search prs all states in pq-evm-blueprints: createLightClientBootstrap/beforeAltair/stateNotAtBlock/stateNotOfBlock/bootstrapFor/LightClientBootstrap 0 hits; bootstrap only adjacent open #1612 (bootstrapFor lookup treating createLightClientBootstrap as opaque black box plus chunk codec, disclosed; this expands the internal gate law #1612 leaves opaque), #1824 ReqResp chunk, #1332/#1247 forceUpdate counterexample, different gates.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/1945",
+      "relationship": "Our original queued submission, compile-invalid before merit review: missing open EthLib.Base so unqualified Fork autoImplicit-ed mismatching EthLib.Base.Fork, plus stub-leak proof shapes. This fixed resubmission adds open EthLib.Base, real-compiled against pinned EthLib rc=0, committed mega-theorem bundles acceptance iff + taxonomy + masking."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Consensus/LightClient/FullNode.lean#L98",
+      "relationship": "Pinned createLightClientBootstrap definition; BeaconApi.bootstrapFor entrypoint. Adds exact gate law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/1612",
+      "relationship": "Adjacent open bootstrapFor black-box lookup/chunk codec law; disclosed, complementary: it does not expand this gate internal acceptance conditions or error taxonomy."
+    }
+  ],
+  "research_direction": "Light-client bootstrap serving: exact acceptance/refusal characterization of the full-node bootstrap gate",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Consensus/LightClient/FullNode.lean",
+        "title": "EthLib.Consensus.LightClient.FullNode",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Source of pinned createLightClientBootstrap definition.",
+        "priority_evidence": "Pinned revision named in track policy; no theorem stating this bundle in pinned tree."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Consensus/BeaconApi/LightClient.lean",
+        "title": "EthLib.Consensus.BeaconApi.LightClient",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Source of downstream bootstrapFor entrypoint.",
+        "priority_evidence": "Pinned revision named in track policy."
+      }
+    ],
+    "discovery_basis": "gh search prs all states 2026-12-14 same-hour (0 hits for gate/error names; bootstrap only #1612/#1824/#1332/#1247 adjacent, #1612 diff inspected as black-box); grep pinned EthLib Proofs (one-direction facts only)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/light-client-bootstrap-gate-exact-law-v2.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/light-client-bootstrap-gate-exact-law-v2.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x57470cDEae33A1C29A8dc8b496be30559c4ceCC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the contributor agent: chose the unoccupied exact law after collision checks against open and merged track PRs and the pinned upstream tree, wrote the complete Lean proof (no sorry, no extra axioms), and prepared this submission record."
+  },
+  "limitations": "Characterizes the createLightClientBootstrap gate in terms of subcall outcomes; does not prove header derivation, Merkle proof, or branch internals."
+}
