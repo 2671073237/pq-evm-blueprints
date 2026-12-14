@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EthLib SSZ gindex path exact: getGeneralizedIndex step gate, splice algebra and two-step grouping (formal)",
+  "claim": "Materially strengthened resubmission of rejected #1345, whose committed statement was only gindexConcat associativity. The single committed theorem now bundles the SSZ Merkle path entrypoint getGeneralizedIndex (the path resolver used for blob-commitment and light-client generalized indices) with the splice algebra: empty path is root 1; a resolveStep error masks the whole remaining path; a terminal mixing step succeeds exactly as a one-step path and otherwise fails noPartsMixin; a child-path error masks the splice, while child success reduces exactly to gindexConcat index inner; splice associativity, two-sided identity 1, injectivity in each argument, exact error iff notAGindex 0 with a zero operand (outer zero masks any inner), positivity and depth addition on success; and two-step path grouping invariance, where resolving step then step' equals both splice groupings. Acceptance, first-error taxonomy, masking and downstream path tie-in are all inside the committed statement.",
+  "novelty": "Discloses rejected #1345 (helper-only, committed assoc only) and adjacent open #1770 (generalized-index classification incl. concat identity/depth/rebase, but no getGeneralizedIndex step gate, associativity, injectivity or two-step grouping) and #1067 (progressiveChunkGindex thresholds). Collision rechecked 2026-12-14: gh search getGeneralizedIndex only #1345; title sweep of 1000 research PRs. Upstream Proofs has specific path values and step helpers, not this bundled gate+algebra law. No Proofs import; splice facts reproved privately.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/1345",
+      "relationship": "Prior rejected submission by this contributor: committed statement was gindexConcat associativity only, judged helper-only 0 points. This is a materially strengthened new statement, not a retry."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/1770",
+      "relationship": "Adjacent open generalized-index classification; different statement, no path-entrypoint gate or grouping law."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Serialization/Ssz/Type/Paths.lean",
+      "relationship": "Pinned getGeneralizedIndex/resolveStep definitions; adds exact gate and splice bundle."
+    }
+  ],
+  "research_direction": "SSZ Merkle paths: exact generalized-index resolution gate and splice composition",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Serialization/Ssz/Type/Paths.lean",
+        "title": "EthLib.Serialization.Ssz.Type.Paths",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Source of pinned definitions used in the committed statement.",
+        "priority_evidence": "Pinned revision named in the track policy; no theorem stating this bundled entrypoint law in the pinned tree."
+      }
+    ],
+    "discovery_basis": "Collision 2026-12-14: gh search prs gindexConcat (#1345, #1770), getGeneralizedIndex (#1345 only); 1000-PR title sweep for gindex/generalized; pinned Proofs grep for path theorems."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ssz-gindex-path-exact-law.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ssz-gindex-path-exact-law.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x57470cDEae33A1C29A8dc8b496be30559c4ceCC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the contributor agent: chose the unoccupied exact law after collision checks against open and merged track PRs and the pinned upstream tree, wrote the complete Lean proof (no sorry, no extra axioms), and prepared this submission record."
+  },
+  "limitations": "Characterizes path resolution in terms of resolveStep outcomes and the splice; it does not prove resolveStep correctness for each Desc shape, Merkle branch verification, or a specific container field index."
+}
