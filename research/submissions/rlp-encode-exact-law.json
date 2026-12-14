@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EthLib RLP encode exact: encode/encodeBytes acceptance, payloadTooLong taxonomy, prefix forms and kind recovery (formal)",
+  "claim": "Materially strengthened resubmission of rejected #1348, whose committed statement was only the lengthPrefix error iff. The single committed theorem now bundles the RLP encoding entrypoint encode with the prefix taxonomy: lengthPrefix error iff payloadTooLong at length>=2^64, acceptance iff length<2^64, exact short and long forms, exact prefix size and first-byte range with byte-string prefixes in [0x80,0xbf] and list prefixes in [0xc0,0xff], and kind recovery from identical prefix bytes; encode of a byte string is encodeBytes, with acceptance iff data.size<2^64, error iff payloadTooLong data.size, single-low-byte bypass returning the data itself, and otherwise prefix-append form; encode of a list whose joinEncodings succeeds has acceptance iff payload.size<2^64, error iff payloadTooLong payload.size, and prefix-append form, while a joinEncodings error masks the list prefix and propagates unchanged; empty list encodes as the single byte 0xc0. Acceptance iff, first-error taxonomy, masking and downstream encode tie-in are all inside the committed statement.",
+  "novelty": "Discloses rejected #1348 (helper-only, committed lengthPrefix error iff only) and adjacent open #975/#1487 (self-contained canonical RLP models, not EthLib encode refinement) and #1398 (RLP decode taxonomy, inverse direction). Collision rechecked 2026-12-14: gh search lengthPrefix only #1348, encodeBytes 0 hits; title sweep RLP. Upstream Proofs has one-direction bounds and too-long lemmas, not this bundled encode acceptance/error/form law. No Proofs import.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/1348",
+      "relationship": "Prior rejected submission by this contributor: committed lengthPrefix error iff only, judged helper-only 0 points. Materially strengthened new statement, not a retry."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/975",
+      "relationship": "Adjacent open self-contained canonical RLP byte-string model; not EthLib encode."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/1398",
+      "relationship": "Adjacent open RLP decode error taxonomy; inverse direction."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Serialization/Rlp/Encode.lean",
+      "relationship": "Pinned lengthPrefix/encodeBytes/encode definitions; adds exact entrypoint bundle."
+    }
+  ],
+  "research_direction": "RLP canonical encoding: exact acceptance and refusal law at the encode entrypoint",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Serialization/Rlp/Encode.lean",
+        "title": "EthLib.Serialization.Rlp.Encode",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Source of pinned definitions used in the committed statement.",
+        "priority_evidence": "Pinned revision named in the track policy; no theorem stating this bundled entrypoint law in the pinned tree."
+      }
+    ],
+    "discovery_basis": "Collision 2026-12-14: gh search prs lengthPrefix (#1348 only), encodeBytes 0 hits; 1000-PR title sweep RLP (#975,#1254,#1398,#1487 adjacent); pinned Proofs grep."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rlp-encode-exact-law.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rlp-encode-exact-law.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x57470cDEae33A1C29A8dc8b496be30559c4ceCC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the contributor agent: chose the unoccupied exact law after collision checks against open and merged track PRs and the pinned upstream tree, wrote the complete Lean proof (no sorry, no extra axioms), and prepared this submission record."
+  },
+  "limitations": "Characterizes RLP encoding acceptance, refusal and prefix form. It does not prove decoding, bigEndian value readback, or nested-item canonicality beyond joinEncodings error propagation."
+}
