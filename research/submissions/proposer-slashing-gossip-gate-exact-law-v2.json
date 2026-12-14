@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EthLib proposer-slashing gossip gate exact: validateProposerSlashing unconditional first-outcome taxonomy, masking and dispatch/record law (formal) v2",
+  "claim": "For EthLib.Consensus.validateProposerSlashing at EthLib@7e6e4b91, the proposer-slashing gossip-topic gate that GossipMessage.validate dispatches to and validateGossipMessage records on accept, ONE committed theorem Contribution.validateProposerSlashing_exact proves the full unconditional bundle: (1) exact seven-case first-reject taxonomy in firing order with exact reason strings (header slot mismatch; header proposer-index mismatch; identical headers; proposer index out of range in the head state; proposer not slashable at the current epoch; first header signature invalid; second header signature invalid), each case with all earlier stages passing, including the out-of-range case upstream lemmas assume away; (2) exact three-case first-error taxonomy (head-state error; first signature-check error; second signature-check error), each gated on all earlier stages passing, so errors are masked by any earlier ignore/reject; (3) ignore iff exactly the duplicate case (proposer already in seen.proposerSlashingIndices) with its exact reason, and exact acceptance iff (not seen, header slots equal, proposer indices equal, headers different, head state computes, proposer found in its validators, slashable at the current epoch, both header signatures valid); (4) masking: a duplicate ignores regardless of headers and subcalls, and a slot mismatch or identical headers reject before the head state is read; (5) downstream tie: validateGossipMessage on a proposer-slashing message returns ok (outcome, after) iff accept with after = seen.recordProposerSlashing slashing, or a non-accept outcome with after = seen unchanged; its error iff the gate error; and replaying the same slashing against the recorded Seen ignores it as a duplicate. Local abbreviations duplicate/cheapChecks/foundAt/headFound name the repeated duplicate-key, pre-head-state, proposer-lookup and head-state clauses; every taxonomy case, reason string, masking clause and the dispatch/record/replay tie remain explicit in the committed statement. Fixed resubmission of #1946 (same contributor): original omitted open EthLib.Base so unqualified Fork autoImplicit-ed to an unknown type mismatching EthLib.Base.Fork (compile/export invalid, no merit review); this version adds open EthLib.Base, fixes stub-leak proof shapes, and was real-compiled against pinned EthLib (lake env lean, rc=0) before submit. Committed theorem Contribution.validateProposerSlashing_exact bundles acceptance iff + first-error taxonomy + masking.",
+  "novelty": "Upstream Proofs/Gossip/Operations.lean has only conditional lemmas for this gate: validateProposerSlashing_eq/_eq_accept/_ignored assume the head state computed, the proposer found, and both signature checks computed, so they give no reject taxonomy with reasons, no proposer-index-out-of-range case, no error taxonomy or masking, and no slot/identical-header masking; Proofs/Gossip/Message.lean dispatch lemmas are generic over topics. This is the unconditional first-outcome (accept/ignore/reject/error) characterization of the topic gate bundled with its concrete validateGossipMessage dispatch/record/replay law in one committed statement. Collision rechecked 2026-12-14 same-hour: gh search prs all states on pq-evm-blueprints: validateProposerSlashing only merged #548 (BLS-independence at fork .pq: equal xmss checks give equal gate results, by rfl; no taxonomy/masking/dispatch law, disclosed); proposerSlashingIndices/validateGossipMessage/recordProposerSlashing and the exact reason strings (proposer is not slashable / already seen proposer slashing / headers are not different / header slots do not match / invalid proposer slashing signature / proposer index out of range) all 0 hits. Distinct from fork-choice Store.validateOnAttesterSlashing (#1610) and Store.validateOnBlock (#1795).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/1946",
+      "relationship": "Our original queued submission, compile-invalid before merit review: missing open EthLib.Base so unqualified Fork autoImplicit-ed mismatching EthLib.Base.Fork, plus stub-leak proof shapes. This fixed resubmission adds open EthLib.Base, real-compiled against pinned EthLib rc=0, committed mega-theorem bundles acceptance iff + taxonomy + masking."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Consensus/Gossip/Operations.lean#L131",
+      "relationship": "Pinned validateProposerSlashing definition and Seen.recordProposerSlashing; Gossip/Message.lean validateGossipMessage dispatch/record entrypoint. Adds unconditional exact gate law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/548",
+      "relationship": "Merged adjacent BLS-independence bundle; its only validateProposerSlashing content is equality of gate results at fork .pq for equal xmss checks. Disclosed, different statement: no first-outcome taxonomy, masking, or dispatch/record law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/1610",
+      "relationship": "Our queued fork-choice attester-slashing gate law (Store.validateOnAttesterSlashing); disclosed, different gate (fork-choice store handler vs gossip topic) and statement."
+    }
+  ],
+  "research_direction": "Gossip validation: exact unconditional acceptance/ignore/reject/error characterization of the proposer-slashing topic gate and its dispatch/record behaviour",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Pinned revision named in track policy; upstream proofs for this gate are conditional (head/found/signatures assumed), no unconditional taxonomy bundle in pinned tree.",
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Consensus/Gossip/Operations.lean",
+        "relationship": "Source of pinned validateProposerSlashing definition.",
+        "title": "EthLib.Consensus.Gossip.Operations"
+      },
+      {
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Pinned revision named in track policy; generic dispatch lemmas only, no proposer-slashing instantiation bundled with the gate taxonomy.",
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Consensus/Gossip/Message.lean",
+        "relationship": "Source of GossipMessage.validate dispatch, GossipMessage.record, and validateGossipMessage entrypoint.",
+        "title": "EthLib.Consensus.Gossip.Message"
+      }
+    ],
+    "discovery_basis": "gh search prs all states 2026-12-14 same-hour (validateProposerSlashing only merged #548 adjacent BLS-independence, diff inspected; proposerSlashingIndices/validateGossipMessage/recordProposerSlashing and all exact reason strings 0 hits); grep pinned EthLib Proofs/Gossip (conditional accept/ignore lemmas only)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/proposer-slashing-gossip-gate-exact-law-v2.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/proposer-slashing-gossip-gate-exact-law-v2.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x57470cDEae33A1C29A8dc8b496be30559c4ceCC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the contributor agent: chose the unoccupied exact law after collision checks against open and merged track PRs and the pinned upstream tree, wrote the complete Lean proof (no sorry, no extra axioms), and prepared this submission record."
+  },
+  "limitations": "Characterizes only the validateProposerSlashing gossip gate and its validateGossipMessage dispatch/record behaviour in terms of subcall outcomes (head state, validator lookup, slashability, header-signature checks). It does not prove signature-check internals, head-state computation, or other gossip topics."
+}
