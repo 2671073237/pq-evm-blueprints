@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EthLib SSZ offset-table deserialize exact: offsetSpans law through list/vector/struct slicing gates (formal)",
+  "claim": "Materially strengthened resubmission of rejected #1347, whose committed statement was only exists-ok iff for offsetSpans, with taxonomy outside the committed statement and no top-level tie. The single committed theorem now bundles: offsetSpans exact ok equation (closed-form zipWith spans, pairwise nondecreasing offsets, all within scope), error-shape taxonomy (only offsetUnordered with a genuine inversion or offsetPastScope at the scope), and head-inversion masking of the whole remaining table; offsetOverflow masking in listSlices before any table is read; the variable-size listSlices and vectorSlices gates after their pre-checks as exact Except.map equations over offsetSpans, so an offset-table error propagates unchanged and success cuts exactly the zipWith extract slices; offsetBodies firstOffset masking and the same map equation for struct bodies; and deserialize list error propagation from the slicing stage. Acceptance iff, first-error taxonomy, masking and downstream deserialize tie-in are all inside the committed statement.",
+  "novelty": "Discloses rejected #1347 (helper-only; jury: committed exists-ok only, taxonomy not committed, not tied to top level) and adjacent open #1514 (fixed-width listSlices classification; this is the variable-width offset-table path plus vector/struct slicing). Collision rechecked 2026-12-14: gh search offsetSpans only #1347, vectorSlices/offsetBodies/structSlices 0 hits; title sweep offset/listSlices. Upstream Proofs has slice facts and roundtrips, not this bundled arbitrary-input gate law. No Proofs import.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/1347",
+      "relationship": "Prior rejected submission by this contributor: committed exists-ok iff only, judged helper-only 0 points. Materially strengthened new statement, not a retry."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/1514",
+      "relationship": "Adjacent open fixed-width listSlices classification; different branch and statement."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Serialization/Ssz/Codec/Deserialize.lean",
+      "relationship": "Pinned offsetSpans/listSlices/vectorSlices/offsetBodies/deserialize definitions; adds exact gate bundle."
+    }
+  ],
+  "research_direction": "SSZ variable-size decoding: exact offset-table validation through the deserialize slicing entrypoints",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Serialization/Ssz/Codec/Deserialize.lean",
+        "title": "EthLib.Serialization.Ssz.Codec.Deserialize",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Source of pinned definitions used in the committed statement.",
+        "priority_evidence": "Pinned revision named in the track policy; no theorem stating this bundled entrypoint law in the pinned tree."
+      }
+    ],
+    "discovery_basis": "Collision 2026-12-14: gh search prs offsetSpans (#1347 only), listSlices (#1514 fixed-width), vectorSlices/offsetBodies/structSlices 0 hits; 1000-PR title sweep; pinned Proofs grep."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ssz-offset-table-deserialize-exact-law.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ssz-offset-table-deserialize-exact-law.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x57470cDEae33A1C29A8dc8b496be30559c4ceCC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the contributor agent: chose the unoccupied exact law after collision checks against open and merged track PRs and the pinned upstream tree, wrote the complete Lean proof (no sorry, no extra axioms), and prepared this submission record."
+  },
+  "limitations": "Characterizes offset-table validation and slice cutting for variable-size list/vector/struct bodies after stated pre-checks. It does not prove element decoding, fixed-width slicing, or full SSZ canonicality."
+}
