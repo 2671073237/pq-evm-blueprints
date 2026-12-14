@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EthLib SSZ bitfield codec exact: serialize acceptance, scope/overLimit taxonomy, fiber and bitvector roundtrip (formal)",
+  "claim": "Materially strengthened resubmission of rejected #1346, whose committed statement was only the packBits fiber iff. The single committed theorem now bundles the SSZ serialize entrypoint for bitfields with that fiber: packBits exact size and fiber iff (agreement below 8n is exactly what packing remembers); serialize bitVector exact equation, acceptance iff data.size=length, and error iff scope length data.size with wrong size; serialize bitList exact equation, acceptance iff size<=limit, error iff overLimit, and delimited output size (size+8)/8; progressiveBitList acceptance under any declared bound and overLimit refusal above a declared cap; injectivity of bitVector serialization on valid inputs; and deserialize bitVector of the packed form returns the original bits, so serialize then deserialize roundtrips. Acceptance, first-error taxonomy, masking by the size/limit gate, and downstream codec tie-in are all inside the committed statement.",
+  "novelty": "Discloses rejected #1346 (helper-only, committed packBits fiber only), adjacent open #1339 (packBits characterisation alone, no serialize/deserialize entrypoint law) and #1493 (unpackDelimited decoding classification, the inverse direction). Collision rechecked 2026-12-14: gh search packBits (#1346,#1339); title sweep bitvector/bitlist (#1493 unpackDelimited, unrelated committee indices). Upstream has roundtrip/canonical results under well-formedness, not this arbitrary-input serialize gate taxonomy bundled with fiber and injectivity. No Proofs import.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/1346",
+      "relationship": "Prior rejected submission by this contributor: committed statement was packBits fiber only, judged helper-only 0 points. Materially strengthened new statement, not a retry."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/1339",
+      "relationship": "Adjacent open packBits characterisation; no serialize entrypoint acceptance/error law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/1493",
+      "relationship": "Adjacent open bitlist decoding classification; inverse direction, different statement."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Serialization/Ssz/Codec/Serialize.lean",
+      "relationship": "Pinned serialize/packBitsDelimited definitions; adds exact bitfield codec gate."
+    }
+  ],
+  "research_direction": "SSZ bitfield serialization: exact acceptance, refusal and fiber law at the codec entrypoint",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Serialization/Ssz/Codec/Serialize.lean",
+        "title": "EthLib.Serialization.Ssz.Codec.Serialize",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Source of pinned definitions used in the committed statement.",
+        "priority_evidence": "Pinned revision named in the track policy; no theorem stating this bundled entrypoint law in the pinned tree."
+      }
+    ],
+    "discovery_basis": "Collision 2026-12-14: gh search prs packBits (#1346,#1339); 1000-PR title sweep bitvector/bitlist/serialize/deserialize; pinned Proofs grep for serialize bitfield theorems."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ssz-bitfield-codec-exact-law.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ssz-bitfield-codec-exact-law.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x57470cDEae33A1C29A8dc8b496be30559c4ceCC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the contributor agent: chose the unoccupied exact law after collision checks against open and merged track PRs and the pinned upstream tree, wrote the complete Lean proof (no sorry, no extra axioms), and prepared this submission record."
+  },
+  "limitations": "Characterizes bitVector/bitList/progressiveBitList serialization and bitVector packed-form decoding. It does not prove bitList decoding classification, merkleization of packed chunks, or other Desc shapes."
+}
